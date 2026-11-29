@@ -1,5 +1,7 @@
 name: Build metacubexd v1.277.1
-on: workflow_dispatch
+on:
+  push:
+    branches: [ build-v12771 ]
 jobs:
   build:
     runs-on: ubuntu-latest
