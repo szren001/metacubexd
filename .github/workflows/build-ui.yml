@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: metacubexd-v1.277.1-dist
-          path: packages/ui/dist
+          path: packages/ui/.output/public
