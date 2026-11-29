@@ -8,22 +8,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install pnpm
         run: npm install -g pnpm
 
-      - name: Install dependencies
-        run: pnpm install
+      - name: Install dependencies skip postinstall
+        run: pnpm install --ignore-scripts
 
-      - name: Build
+      - name: Build UI
         run: pnpm build
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: metacubexd-v1.277.1-dist
-          path: dist
+          path: packages/ui/dist
