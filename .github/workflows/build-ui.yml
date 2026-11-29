@@ -26,12 +26,6 @@ jobs:
       - name: Build UI static
         run: pnpm build
 
-      - name: Inject <base href="/ui/"> into index.html
-        run: |
-          FILE=packages/ui/.output/public/index.html
-          sed -i 's/<head>/<head>\n  <base href="\/ui\/">/' $FILE
-          cat $FILE | head -25
-
       - name: Debug check output
         run: ls -la packages/ui/.output/public
 
