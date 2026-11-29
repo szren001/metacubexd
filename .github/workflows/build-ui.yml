@@ -1,10 +1,13 @@
 name: Build metacubexd v1.277.1
+
 on:
   push:
     branches: [ build-v12771 ]
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,11 +19,18 @@ jobs:
       - name: Install pnpm
         run: npm install -g pnpm
 
-      - name: Install dependencies skip postinstall
+      - name: Install dependencies
         run: pnpm install --ignore-scripts
 
-      - name: Build UI static
+      - name: Build UI
         run: pnpm build
+
+      - name: List output directory for debug
+        run: |
+          echo "--- .output/public ---"
+          ls -la packages/ui/.output/public || true
+          echo "--- dist ---"
+          ls -la packages/ui/dist || true
 
       - name: Upload correct static artifact
         uses: actions/upload-artifact@v4
