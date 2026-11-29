@@ -1,13 +1,14 @@
-name: Build metacubexd v1.277.1
-
+name: Build metacubexd‑ui‑for‑mihomo
 on:
   push:
     branches: [ build-v12771 ]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu‑latest
+    env:
+      # 关键！适配 external‑ui: ui，前后斜杠必须保留
+      NUXT_APP_BASE_URL: "/ui/"
     steps:
       - uses: actions/checkout@v4
 
@@ -19,21 +20,22 @@ jobs:
       - name: Install pnpm
         run: npm install -g pnpm
 
-      - name: Install dependencies
-        run: pnpm install --ignore-scripts
+      - name: Install dependencies skip postinstall
+        run: pnpm install --ignore‑scripts
 
-      - name: Build UI
+      - name: Build UI static (baseURL=/ui/)
         run: pnpm build
 
-      - name: List output directory for debug
+      - name: Debug check output
         run: |
-          echo "--- .output/public ---"
-          ls -la packages/ui/.output/public || true
-          echo "--- dist ---"
-          ls -la packages/ui/dist || true
+          echo "==== packages/ui/.output/public ===="
+          ls -la packages/ui/.output/public
+          # 打印index.html开头，确认base已经注入
+          head -n20 packages/ui/.output/public/index.html
 
-      - name: Upload correct static artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload artifact for mihomo external‑ui
+        uses: actions/upload‑artifact@v4
         with:
-          name: metacubexd-v1.277.1-dist
+          name: metacubexd‑ui‑mihomo
           path: packages/ui/.output/public
+          if‑no‑files‑found: warn
