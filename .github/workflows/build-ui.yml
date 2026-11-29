@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js 22（项目要求最低版本）
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -16,13 +16,13 @@ jobs:
       - name: Install pnpm
         run: npm install -g pnpm
 
-      - name: Install dependencies，跳过会崩溃的postinstall脚本
+      - name: Install dependencies skip postinstall
         run: pnpm install --ignore-scripts
 
-      - name: Execute build
+      - name: Build UI static
         run: pnpm build
 
-      - name: Upload build artifact
+      - name: Upload correct static artifact
         uses: actions/upload-artifact@v4
         with:
           name: metacubexd-v1.277.1-dist
